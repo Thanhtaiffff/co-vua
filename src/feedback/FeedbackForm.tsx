@@ -4,6 +4,7 @@
 // xem được trước khi gửi). Góp ý tới chủ web dưới dạng Issue trên GitHub.
 import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react'
 import { AboutButton } from '../components/AboutSheet'
+import { DonateButton } from '../donate/Donate'
 import { myName } from '../online/identity'
 import { usePath } from '../router'
 import { FeedbackError, sendFeedback, type FeedbackProblem } from './api'
@@ -45,13 +46,14 @@ export function FeedbackButton({ place }: { place: 'top' | 'foot' }) {
   )
 }
 
-// Cuối trang: chỉ điện thoại hẹp mới thấy (xem feedback.css). Có nút Góp ý và nút Mẹo và ghi công.
+// Cuối trang: chỉ điện thoại hẹp mới thấy (xem feedback.css). Có nút Mẹo và ghi công, Góp ý và Ủng hộ tác giả.
 export function PageFoot() {
   return (
     <footer className="page-foot">
       <div className="page-foot__tools">
         <AboutButton place="foot" />
         <FeedbackButton place="foot" />
+        <DonateButton place="foot" />
       </div>
       {/* Dấu ấn tác giả: một dòng nhỏ cuối trang, bấm vào là trang GitHub của Tài */}
       <p className="credit">

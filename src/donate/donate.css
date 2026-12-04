@@ -1,0 +1,101 @@
+/* ---------- Nút Ủng hộ tác giả ---------- */
+/* Hình ly cà phê, rê chuột mới hiện chữ (bong bóng data-tip, index.css). Đầu trang chỉ đủ chỗ từ 900px trở lên
+   (xem .about-btn--top, index.css); hẹp hơn thì nút nằm cuối trang, cạnh Góp ý. */
+.donate-btn--top {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .donate-btn--top {
+    display: grid;
+  }
+}
+
+/* ---------- Bảng mã QR ---------- */
+/* Dùng khung bảng chọn bộ tiếng: máy tính hiện giữa màn hình, điện thoại trượt lên từ cạnh dưới. */
+.donate-sheet {
+  width: min(380px, calc(100% - 32px));
+}
+
+.donate {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px max(18px, env(safe-area-inset-bottom, 0px));
+}
+
+/* Mã QR luôn đen trên nền trắng (app quét kém với mã đổi màu), viền bo cho hợp các chủ đề */
+.donate__qr {
+  display: block;
+  width: min(230px, 64vw);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: #fff;
+  image-rendering: pixelated;
+}
+
+.donate__scan {
+  margin: -2px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.donate__info {
+  width: 100%;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.donate__info > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.donate__info dt {
+  color: var(--muted);
+}
+
+.donate__info dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.donate__account {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  letter-spacing: 0.04em;
+  user-select: all;
+}
+
+.donate__actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.donate__action {
+  flex: 1;
+  white-space: nowrap;
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 559px) {
+  .donate-sheet {
+    width: 100%;
+  }
+}

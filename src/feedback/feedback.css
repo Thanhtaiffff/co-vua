@@ -1,6 +1,6 @@
 /* ---------- Nút Góp ý ---------- */
 /* Chỉ là hình phong thư cho đầu trang khỏi rườm rà chữ; rê chuột vào mới hiện chữ "Góp ý" (bong bóng data-tip, index.css).
-   Đầu trang chỉ đủ chỗ cho nút từ 600px trở lên. Điện thoại: nút nằm cuối trang, cạnh nút Mẹo và ghi công. */
+   Đầu trang chỉ đủ chỗ cho nút từ 900px trở lên (xem .about-btn--top, index.css). Hẹp hơn: nút nằm cuối trang. */
 .fb-btn--top {
   display: none;
 }
@@ -38,7 +38,7 @@
   border-bottom-color: var(--ink);
 }
 
-@media (min-width: 600px) {
+@media (min-width: 900px) {
   .fb-btn--top {
     display: grid;
   }

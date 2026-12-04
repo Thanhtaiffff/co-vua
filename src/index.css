@@ -224,12 +224,22 @@ body {
   box-shadow: 0 0 0 1.5px var(--led);
 }
 
-/* Nút Mẹo và ghi công, nút Góp ý: đầu trang chỉ đủ chỗ từ 600px trở lên; điện thoại thì nằm cuối trang */
+/* Nút Mẹo và ghi công, Góp ý, Ủng hộ tác giả: đầu trang chỉ đủ chỗ cho cả sáu nút từ 900px trở lên (hẹp hơn thì
+   nút cuối bị đẩy ra ngoài màn hình, nhất là lúc rê chuột làm nút dãn ra); điện thoại và máy tính bảng dựng đứng thì
+   ba nút này nằm cuối trang. Viết dài cho thắng khối "rê chuột dãn nút" bên dưới (khối đó đặt display cho mọi nút). */
 .about-btn--top {
   display: none;
 }
 
-@media (min-width: 600px) {
+@media (max-width: 899px) {
+  .topbar .icon-btn.about-btn--top[data-tip],
+  .topbar .icon-btn.fb-btn--top[data-tip],
+  .topbar .icon-btn.donate-btn--top[data-tip] {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
   .about-btn--top {
     display: grid;
   }
