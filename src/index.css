@@ -105,7 +105,8 @@ body {
   height: 30px;
 }
 
-/* Công tắc Online | Một máy | Với máy: nấc đang mở nổi lên. Điện thoại: ẩn nấc đang mở, nấc Với máy chỉ còn hình robot. */
+/* Công tắc 2 người | Với máy | Online: luôn hiện đủ ba nấc, mỗi nấc có hình + chữ, nấc đang chơi tô màu nổi bật.
+   Điện thoại: công tắc xuống một hàng riêng dưới tên web, ba ô to bằng nhau cho dễ bấm. */
 .mode {
   flex: none;
   display: flex;
@@ -117,8 +118,9 @@ body {
 .mode__link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 6px 13px;
+  padding: 6px 13px 6px 11px;
   border-radius: 999px;
   color: var(--muted);
   font-size: 0.82rem;
@@ -138,14 +140,7 @@ body {
   cursor: default;
 }
 
-.mode__swap {
-  display: none;
-  flex: none;
-  width: 15px;
-  height: 15px;
-}
-
-.mode__bot {
+.mode__icon {
   flex: none;
   width: 17px;
   height: 17px;
@@ -157,35 +152,30 @@ body {
 }
 
 @media (max-width: 599px) {
-  .mode__link[aria-current='page'] {
-    display: none;
+  .topbar {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .mode {
+    order: 3;
+    flex: 1 1 100%;
+    gap: 4px;
+    padding: 4px;
   }
 
   .mode__link {
-    padding: 5px 11px 5px 9px;
+    flex: 1 1 0;
+    min-height: 44px;
+    padding: 8px 4px;
     color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 600;
   }
 
-  .mode__swap {
-    display: block;
-  }
-
-  .mode__link[href='/may'] {
-    padding-inline: 8px;
-  }
-
-  .mode__link[href='/may'] .mode__label {
-    display: none;
-  }
-
-  /* Đầu trang điện thoại chật (công tắc chế độ, ba nút tròn): tên web chỉ còn hình, chữ "Cờ vua" vẫn đọc cho máy đọc màn hình */
-  .brand__word {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  .mode__icon {
+    width: 20px;
+    height: 20px;
   }
 }
 
@@ -336,13 +326,6 @@ body {
     height: 34px;
   }
 
-  .mode__link {
-    padding-inline: 8px 10px;
-  }
-
-  .mode__swap {
-    display: none;
-  }
 }
 
 /* ---------- Bong bóng chữ của nút chỉ có hình ---------- */
