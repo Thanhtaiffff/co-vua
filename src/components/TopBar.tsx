@@ -1,10 +1,11 @@
 // Đầu trang dùng chung cho mọi trang: tên web, công tắc ba nấc 2 người | Với máy | Online, rồi các nút chỉ
-// có hình (rê chuột vào mới hiện chữ): Mẹo và ghi công, Góp ý, chủ đề, bộ tiếng, loa. Lựa chọn chủ đề và âm thanh lưu
-// trong máy, trang nào cũng dùng chung. Form góp ý và bảng mẹo cũng nằm ở đây (nút cuối trang trên điện thoại cũng mở
-// hai bảng này).
+// có hình (rê chuột vào mới hiện chữ): Ủng hộ tác giả, Mẹo và ghi công, Góp ý, chủ đề, bộ tiếng, loa. Lựa chọn chủ đề và âm thanh lưu
+// trong máy, trang nào cũng dùng chung. Form góp ý, bảng mẹo và bảng mã QR ủng hộ cũng nằm ở đây (nút cuối trang trên
+// điện thoại cũng mở các bảng này).
 import { useEffect, useState } from 'react'
 import '../bot/bot.css'
 import { FeedbackButton, FeedbackSheet } from '../feedback/FeedbackForm'
+import { DonateButton, DonateSheet } from '../donate/Donate'
 import { navigate } from '../router'
 import { playSample, playSound, selectSoundSet, setSoundEnabled, setupSound, SOUND_SETS, type SoundSet } from '../sound'
 import { loadSaved, save } from '../storage'
@@ -154,6 +155,7 @@ export function TopBar({ mode }: Props) {
         ))}
       </nav>
       <div className="topbar__tools">
+        <DonateButton place="top" />
         <AboutButton place="top" />
         <FeedbackButton place="top" />
         <ThemePicker onPickPieces={pickPieces} />
@@ -170,6 +172,7 @@ export function TopBar({ mode }: Props) {
       </div>
       <FeedbackSheet />
       <AboutSheet />
+      <DonateSheet />
     </header>
   )
 }
