@@ -313,10 +313,11 @@ textarea,
   font-family: var(--btn-font);
 }
 
+/* Nấc đang chơi tô màu chính (cam) cho nhìn là biết ngay đang ở chế độ nào */
 .mode__link[aria-current='page'] {
-  background: var(--btn);
-  box-shadow: var(--btn-edge);
-  color: var(--btn-ink);
+  background: var(--primary);
+  box-shadow: var(--primary-edge);
+  color: var(--primary-ink);
 }
 
 /* ---------- Ô chọn ---------- */

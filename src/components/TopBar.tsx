@@ -1,4 +1,4 @@
-// Đầu trang dùng chung cho mọi trang: tên web, công tắc ba nấc Online | Một máy | Với máy, rồi các nút chỉ
+// Đầu trang dùng chung cho mọi trang: tên web, công tắc ba nấc 2 người | Với máy | Online, rồi các nút chỉ
 // có hình (rê chuột vào mới hiện chữ): Mẹo và ghi công, Góp ý, chủ đề, bộ tiếng, loa. Lựa chọn chủ đề và âm thanh lưu
 // trong máy, trang nào cũng dùng chung. Form góp ý và bảng mẹo cũng nằm ở đây (nút cuối trang trên điện thoại cũng mở
 // hai bảng này).
@@ -22,22 +22,42 @@ type Props = {
   mode: Mode // trang đang mở: chơi online, chơi chung một máy hay chơi với máy
 }
 
-const MODES: { mode: Mode; path: string; label: string }[] = [
-  { mode: 'online', path: '/online', label: 'Online' },
-  { mode: 'local', path: '/', label: 'Một máy' },
-  { mode: 'bot', path: '/may', label: 'Với máy' },
+// Ba nấc luôn hiện đủ, đúng thứ tự này, có hình và chữ, nấc đang chơi tô màu (cả trên điện thoại): người mới, trẻ con
+// nhìn vào là biết mình đang chơi kiểu nào và bấm đâu để đổi. "2 người" là hai bạn ngồi chung, thay nhau đi trên một máy.
+const MODES: { mode: Mode; path: string; label: string; hint: string }[] = [
+  { mode: 'local', path: '/', label: '2 người', hint: 'Hai bạn chơi chung một máy' },
+  { mode: 'bot', path: '/may', label: 'Với máy', hint: 'Đấu với máy' },
+  { mode: 'online', path: '/online', label: 'Online', hint: 'Gửi link cho bạn ở xa cùng chơi' },
 ]
 
-// Hình con robot nhỏ cho nấc Với máy (điện thoại chỉ còn hình này, không có chữ).
-function BotIcon() {
+// Hình nhỏ cạnh chữ mỗi nấc: hai người, con robot, quả địa cầu.
+function ModeIcon({ mode }: { mode: Mode }) {
   return (
-    <svg className="mode__bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="4.5" y="8" width="15" height="11" rx="3" />
-      <path d="M12 8V4.5M9.5 19v1.5M14.5 19v1.5M2.5 12.5v2M21.5 12.5v2" />
-      <circle cx="12" cy="3.8" r="1" fill="currentColor" stroke="none" />
-      <circle cx="9.3" cy="12.8" r="1.25" fill="currentColor" stroke="none" />
-      <circle cx="14.7" cy="12.8" r="1.25" fill="currentColor" stroke="none" />
-      <path d="M10 16.2h4" />
+    <svg className="mode__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {mode === 'local' && (
+        <>
+          <circle cx="9" cy="8" r="3.2" />
+          <path d="M3.5 19.5c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5" />
+          <circle cx="16.8" cy="9" r="2.6" />
+          <path d="M16.5 14.2c2.6.2 4.3 2.3 4.3 5.3" />
+        </>
+      )}
+      {mode === 'bot' && (
+        <>
+          <rect x="4.5" y="8" width="15" height="11" rx="3" />
+          <path d="M12 8V4.5M9.5 19v1.5M14.5 19v1.5M2.5 12.5v2M21.5 12.5v2" />
+          <circle cx="12" cy="3.8" r="1" fill="currentColor" stroke="none" />
+          <circle cx="9.3" cy="12.8" r="1.25" fill="currentColor" stroke="none" />
+          <circle cx="14.7" cy="12.8" r="1.25" fill="currentColor" stroke="none" />
+          <path d="M10 16.2h4" />
+        </>
+      )}
+      {mode === 'online' && (
+        <>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M3.5 12h17M12 3.5c2.4 2.6 3.5 5.4 3.5 8.5s-1.1 5.9-3.5 8.5c-2.4-2.6-3.5-5.4-3.5-8.5s1.1-5.9 3.5-8.5z" />
+        </>
+      )}
     </svg>
   )
 }
@@ -114,27 +134,21 @@ export function TopBar({ mode }: Props) {
           <span className="brand__word">Cờ vua</span>
         </a>
       </h1>
-      {/* Máy tính: công tắc ba nấc, nấc đang mở sáng lên. Điện thoại: ẩn nấc đang mở, nấc Với máy chỉ còn hình robot. */}
+      {/* Công tắc ba nấc, nấc đang chơi tô màu. Điện thoại: thành một hàng riêng ngay dưới tên web, ba ô to bằng nhau. */}
       <nav className="mode" aria-label="Chế độ chơi">
         {MODES.map((item) => (
           <a
             key={item.mode}
             className="mode__link"
             href={item.path}
-            aria-label={item.mode === 'bot' ? 'Chơi với máy' : undefined}
+            title={item.hint}
             aria-current={item.mode === mode ? 'page' : undefined}
             onClick={(e) => {
               e.preventDefault()
               if (item.mode !== mode) navigate(item.path)
             }}
           >
-            {item.mode === 'bot' ? (
-              <BotIcon />
-            ) : (
-              <svg className="mode__swap" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 8.5h13.5l-3.2-3.2M19 15.5H5.5l3.2 3.2" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            )}
+            <ModeIcon mode={item.mode} />
             <span className="mode__label">{item.label}</span>
           </a>
         ))}
