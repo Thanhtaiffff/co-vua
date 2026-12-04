@@ -1,5 +1,5 @@
 // Nút Ủng hộ tác giả (hình ly cà phê, rê chuột mới hiện chữ) và bảng mã QR chuyển khoản mở ra khi bấm. Máy tính: nút ở
-// đầu trang. Màn hẹp hơn 900px: nút nằm cuối trang, cạnh Góp ý (đầu trang hết chỗ). Đang cầm điện thoại thì không tự quét
+// đầu trang. Màn hẹp hơn 960px: nút nằm cuối trang, cạnh Góp ý (đầu trang hết chỗ). Đang cầm điện thoại thì không tự quét
 // màn hình mình được, nên có nút lưu ảnh mã (rồi chọn ảnh trong app ngân hàng) và nút chép số tài khoản.
 import { useEffect, useRef, useState } from 'react'
 import info from './donate.json'

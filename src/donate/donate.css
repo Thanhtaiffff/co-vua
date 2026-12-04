@@ -1,11 +1,11 @@
 /* ---------- Nút Ủng hộ tác giả ---------- */
-/* Hình ly cà phê, rê chuột mới hiện chữ (bong bóng data-tip, index.css). Đầu trang chỉ đủ chỗ từ 900px trở lên
+/* Hình ly cà phê, rê chuột mới hiện chữ (bong bóng data-tip, index.css). Đầu trang chỉ đủ chỗ từ 960px trở lên
    (xem .about-btn--top, index.css); hẹp hơn thì nút nằm cuối trang, cạnh Góp ý. */
 .donate-btn--top {
   display: none;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   .donate-btn--top {
     display: grid;
   }

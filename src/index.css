@@ -192,8 +192,8 @@ body {
   flex: none;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 46px;
+  height: 46px;
   padding: 0;
   border-radius: 50%;
   border: 0;
@@ -211,8 +211,8 @@ body {
 }
 
 .icon-btn svg {
-  width: 21px;
-  height: 21px;
+  width: 23px;
+  height: 23px;
 }
 
 .icon-btn--off {
@@ -224,22 +224,14 @@ body {
   box-shadow: 0 0 0 1.5px var(--led);
 }
 
-/* Nút Mẹo và ghi công, Góp ý, Ủng hộ tác giả: đầu trang chỉ đủ chỗ cho cả sáu nút từ 900px trở lên (hẹp hơn thì
+/* Nút Mẹo và ghi công, Góp ý, Ủng hộ tác giả: đầu trang chỉ đủ chỗ cho cả sáu nút từ 960px trở lên (hẹp hơn thì
    nút cuối bị đẩy ra ngoài màn hình, nhất là lúc rê chuột làm nút dãn ra); điện thoại và máy tính bảng dựng đứng thì
-   ba nút này nằm cuối trang. Viết dài cho thắng khối "rê chuột dãn nút" bên dưới (khối đó đặt display cho mọi nút). */
+   ba nút này nằm cuối trang. */
 .about-btn--top {
   display: none;
 }
 
-@media (max-width: 899px) {
-  .topbar .icon-btn.about-btn--top[data-tip],
-  .topbar .icon-btn.fb-btn--top[data-tip],
-  .topbar .icon-btn.donate-btn--top[data-tip] {
-    display: none;
-  }
-}
-
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   .about-btn--top {
     display: grid;
   }
@@ -309,8 +301,8 @@ body {
   }
 
   .topbar .icon-btn {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
   }
 }
 
@@ -332,8 +324,8 @@ body {
   }
 
   .topbar .icon-btn {
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
   }
 
 }
@@ -389,14 +381,15 @@ body {
 }
 
 /* Nút tròn trên đầu trang (máy tính): rê chuột vào thì nút dãn ngang thành viên thuốc, chữ chạy ra ngay trong nút,
-   không có bong bóng bay ra đè lên khối bên dưới. Các nút bên cạnh tự dạt sang nhường chỗ. */
-@media (hover: hover) and (min-width: 600px) {
+   không có bong bóng bay ra đè lên khối bên dưới. Các nút bên cạnh tự dạt sang nhường chỗ. Chỉ từ 960px: hẹp hơn thì nút
+   dãn ra đẩy nút cuối ra ngoài màn hình, nên dùng bong bóng chữ như các nút khác. */
+@media (hover: hover) and (min-width: 960px) {
   .topbar .icon-btn[data-tip] {
     display: inline-flex;
     align-items: center;
     width: auto;
-    min-width: 40px;
-    padding-inline: 9.5px;
+    min-width: 46px;
+    padding-inline: 11.5px;
     border-radius: 999px;
     transition:
       color 120ms ease,
@@ -420,6 +413,8 @@ body {
     color: inherit;
     box-shadow: none;
     font-size: 0.86rem;
+    /* Dòng cao hơn chữ: khung này cắt phần thừa (overflow: hidden), dòng thấp thì mất dấu trên chữ hoa như "Ủ" */
+    line-height: 1.7;
     opacity: 0;
     transform: none;
     translate: none;
@@ -430,7 +425,7 @@ body {
   }
 
   .topbar .icon-btn[data-tip]:is(:hover, :focus-visible, .tip--show) {
-    padding-inline: 11px 15px;
+    padding-inline: 13px 17px;
   }
 
   .topbar .icon-btn[data-tip]:is(:hover, :focus-visible, .tip--show)::after {
@@ -440,7 +435,7 @@ body {
   }
 }
 
-@media (hover: hover) and (min-width: 600px) and (prefers-reduced-motion: reduce) {
+@media (hover: hover) and (min-width: 960px) and (prefers-reduced-motion: reduce) {
   .topbar .icon-btn[data-tip],
   .topbar .icon-btn[data-tip]::after {
     transition: none;
@@ -1166,7 +1161,7 @@ body:has(.sound-sheet[open]) {
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   .theme-panel {
     inset: 64px max(16px, calc((100% - 1040px) / 2)) auto auto;
     width: 320px;
@@ -1200,7 +1195,7 @@ body:has(.sound-sheet[open]) {
    người chơi và khay kim loại quanh bàn; 52px là lề hai bên cộng chỗ cho thanh cuộn.
    Cột chat bên trái bàn cờ (chơi online) chỉ cần đặt --chat-w trên .app và thêm cột đầu cho lưới .table: bàn cờ tự thu lại
    cho vừa. --chat-space là chỗ cột chat chiếm kể cả khe với bàn cờ (không có cột chat thì không có khe). */
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   .app {
     --chat-w: 0px;
     --side-w: 340px;
@@ -1234,7 +1229,7 @@ body:has(.sound-sheet[open]) {
   align-items: start;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   .table {
     max-width: var(--page-w);
     grid-template-columns: calc(var(--board) + 8px + var(--tools-w)) var(--side-w);
@@ -1255,7 +1250,7 @@ body:has(.sound-sheet[open]) {
 }
 
 /* Máy tính: cột trái là thanh người chơi, bàn cờ, thanh người chơi; cột phải sát mép bàn là các nút chỉnh bàn cờ. */
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   .board-col {
     width: auto;
     max-width: none;
@@ -1377,7 +1372,7 @@ body:has(.sound-sheet[open]) {
   opacity: 1;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   .cg-wrap coords {
     font-size: clamp(9px, var(--board) / 60, 13px);
   }
@@ -2337,7 +2332,7 @@ body:has(.sound-sheet[open]) {
 }
 
 /* Điện thoại, máy tính bảng dọc: dải ngang dưới bàn cờ. Màn hình rộng: cột nước đi bên phải. */
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   .strip {
     display: none;
   }
